@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ứng dụng Chụp ảnh Webcam</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 20px;
+            background-color: #f4f4f9;
+        }
+        .container {
+            max-width: 500px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        button {
+            background-color: #0088cc;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        button:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+        }
+        video, img {
+            width: 100%;
+            max-width: 400px;
+            border-radius: 10px;
+            margin-top: 15px;
+            background-color: #000;
+        }
+        .preview-container {
+            margin-top: 20px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Chụp ảnh từ Webcam</h2>
+        
+        <button id="btn-start">1. Mở Camera</button>
+        <button id="btn-capture" disabled>2. Chụp ảnh</button>
+
+        <div>
+            <video id="webcam" autoplay playsinline></video>
+        </div>
+
+        <!-- Canvas dùng để xử lý ảnh (ẩn đi) -->
+        <canvas id="photo-canvas" style="display:none;"></canvas>
+
+        <!-- Nơi hiển thị kết quả ảnh đã chụp -->
+        <div class="preview-container">
+            <h3>Ảnh đã chụp:</h3>
+            <img id="photo-preview" alt="Ảnh chụp sẽ hiển thị ở đây" src="" />
+        </div>
+    </div>
+
+    <script src="Index.js"></script>
+</body>
+</html>
